@@ -5,10 +5,7 @@ export default zayne(
 		type: "lib",
 		ignores: ["eslint.config.js"],
 		react: true,
-		typescript: {
-			tsconfigPath: ["tsconfig.json", "packages/*/tsconfig.json", "apps/*/tsconfig.json"],
-			// tsconfigPath: ["**/tsconfig.json"],
-		},
+		typescript: true,
 	},
 	{
 		files: ["packages/**/*.ts"],

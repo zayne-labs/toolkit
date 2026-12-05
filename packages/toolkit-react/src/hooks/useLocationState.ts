@@ -34,10 +34,9 @@ export const createUseLocationState = (options?: LocationStoreOptions) => {
 };
 
 export const useLocationState = <TSlice = LocationStoreInfo>(
-	selector?: SelectorFn<LocationStoreInfo, TSlice>,
-	options: LocationStoreOptions = {}
+	options: LocationStoreOptions & { select?: SelectorFn<LocationStoreInfo, TSlice> } = {}
 ): UseLocationResult<TSlice> => {
-	const { defaultValues, equalityFn } = options;
+	const { defaultValues, equalityFn, select } = options;
 
 	const stableEqualityFn = useCallbackRef(equalityFn);
 	const stableDefaultValues = useCompareValue(defaultValues, { compareFnOptions: { maxDepth: 2 } });
@@ -47,7 +46,7 @@ export const useLocationState = <TSlice = LocationStoreInfo>(
 		[stableEqualityFn, stableDefaultValues]
 	);
 
-	const stateSlice = useStore(locationStore as never, selector);
+	const stateSlice = useStore(locationStore as never, select);
 
 	return [stateSlice, locationStore];
 };

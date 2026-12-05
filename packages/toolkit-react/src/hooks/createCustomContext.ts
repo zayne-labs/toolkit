@@ -20,14 +20,15 @@ export const createCustomContext = <TContextValue = null, TStrict extends boolea
 		defaultValue = null,
 		errorMessage,
 		hookName = "useUnnamedContext",
+		name,
 		providerName = "UnnamedContextProvider",
-		name = providerName.endsWith("Provider") ? providerName.slice(0, -8) : "UnnamedContext",
 		strict = true,
 	} = options;
 
 	const Context = createContext(defaultValue as TContextValue);
 
-	Context.displayName = name;
+	Context.displayName =
+		name ?? (providerName.endsWith("Provider") ? providerName.slice(0, -8) : "UnnamedContext");
 
 	const useCustomContext: UseCustomContext<TContextValue, TStrict> = () => {
 		const contextValue = use(Context);

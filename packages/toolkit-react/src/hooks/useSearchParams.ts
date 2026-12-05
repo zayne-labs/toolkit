@@ -19,9 +19,10 @@ export const useSearchParams = <TSearchParams extends URLSearchParamsInit>(
 ) => {
 	const { action = "push", defaultValues, ...restOfOptions } = options ?? {};
 
-	const [searchParams, actions] = useLocationState((state) => state.search, {
+	const [searchParams, actions] = useLocationState({
 		...restOfOptions,
 		defaultValues: { search: defaultValues },
+		select: (state) => state.search,
 	});
 
 	const setSearchParams = (

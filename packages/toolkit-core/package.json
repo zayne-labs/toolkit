@@ -54,17 +54,17 @@
 		"@size-limit/esbuild-why": "^14.3.0",
 		"@size-limit/preset-small-lib": "^14.3.0",
 		"@total-typescript/ts-reset": "^0.6.1",
-		"@types/node": "^26.6.6",
-		"@zayne-labs/tsconfig": "0.14.0",
+		"@types/node": "^26.6.11",
+		"@zayne-labs/tsconfig": "0.16.0",
 		"clsx": "^2.1.1",
-		"concurrently": "^10.0.7",
+		"concurrently": "^10.1.0",
 		"cross-env": "^10.1.0",
 		"happy-dom": "^21.0.4",
 		"publint": "^0.3.25",
 		"size-limit": "^14.3.0",
-		"tsdown": "0.23.7",
+		"tsdown": "0.23.8",
 		"typescript": "6.0.3",
-		"vitest": "^5.1.0"
+		"vitest": "^5.1.2"
 	},
 	"publishConfig": {
 		"access": "public",

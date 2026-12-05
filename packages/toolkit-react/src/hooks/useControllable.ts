@@ -2,7 +2,6 @@
 
 import { isFunction } from "@zayne-labs/toolkit-type-helpers";
 import { useCallback, useMemo, useState } from "react";
-import type { StateSetter } from "@/utils";
 import { useCallbackRef } from "./useCallbackRef";
 
 type UseControllablePropOptions<TProp> = {
@@ -28,10 +27,10 @@ export const useControllableProp = <TProp>(options: UseControllablePropOptions<T
 	return result;
 };
 
-type UseControllableStateOptions<TProp> = {
+type UseControllableStateOptions<TProp, TParameters extends unknown[] = []> = {
 	defaultProp?: TProp | (() => TProp);
 	isControlled?: boolean;
-	onChange?: (prop: TProp) => void;
+	onChange?: (prop: TProp, ...parameters: TParameters) => void;
 	prop?: TProp;
 };
 
@@ -64,10 +63,12 @@ type UseControllableStateOptions<TProp> = {
  *   onChange: props.onChange,
  * });
  */
-export const useControllableState = <TProp>(options: UseControllableStateOptions<TProp>) => {
-	const { defaultProp, onChange, prop } = options;
+export const useControllableState = <TProp, TParameters extends unknown[] = []>(
+	options: UseControllableStateOptions<TProp, TParameters>
+) => {
+	const { defaultProp, isControlled: isControlledProp, onChange, prop } = options;
 
-	const isControlled = options.isControlled ?? prop !== undefined;
+	const isControlled = isControlledProp ?? prop !== undefined;
 
 	const stableOnPropChange = useCallbackRef(onChange);
 
@@ -75,17 +76,22 @@ export const useControllableState = <TProp>(options: UseControllableStateOptions
 
 	const state = (isControlled ? prop : unControlledState) as TProp;
 
-	const setState: StateSetter<TProp> = useCallback(
-		(newValue) => {
+	type ControllableStateSetter<TInnerProp, TInnerParameters extends unknown[]> = (
+		newValue: React.SetStateAction<TInnerProp>,
+		...parameters: TInnerParameters
+	) => void;
+
+	const setState: ControllableStateSetter<TProp, TParameters> = useCallback(
+		(newValue, ...parameters) => {
 			const nextValue = isFunction(newValue) ? newValue(state) : newValue;
 
 			if (isControlled) {
-				stableOnPropChange?.(nextValue);
+				stableOnPropChange?.(nextValue, ...parameters);
 				return;
 			}
 
 			setUnControlledState(nextValue);
-			stableOnPropChange?.(nextValue);
+			stableOnPropChange?.(nextValue, ...parameters);
 		},
 		[state, isControlled, stableOnPropChange]
 	);

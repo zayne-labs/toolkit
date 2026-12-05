@@ -37,11 +37,19 @@ type UseStorageStateOptions<TValue> = Omit<StorageOptions<TValue>, "initialValue
 
 export const useStorageState = <TValue, TSlice = TValue>(
 	key: string,
-	defaultValue?: TValue,
 	options: UseStorageStateOptions<TValue> & { select?: SelectorFn<TValue, TSlice> } = {}
 ): UseStorageResult<TValue, TSlice> => {
-	const { equalityFn, logger, parser, partialize, select, serializer, storageArea, syncStateAcrossTabs } =
-		options;
+	const {
+		defaultValue,
+		equalityFn,
+		logger,
+		parser,
+		partialize,
+		select,
+		serializer,
+		storageArea,
+		syncStateAcrossTabs,
+	} = options;
 
 	const shallowComparedDefaultValue = useCompareValue(defaultValue);
 	const stableEqualityFn = useCallbackRef(equalityFn);
@@ -74,7 +82,7 @@ export const useStorageState = <TValue, TSlice = TValue>(
 		syncStateAcrossTabs,
 	]);
 
-	const stateInStorage = useStore(externalStore as never, select as never);
+	const stateInStorage = useStore(externalStore as never, select);
 
-	return [stateInStorage as never, externalStore];
+	return [stateInStorage, externalStore];
 };

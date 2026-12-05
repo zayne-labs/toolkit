@@ -7,13 +7,15 @@ import { getStorage, safeParser, triggerStorageEvent, type DispatchOptions } fro
 const createExternalStorageStore = <TState>(
 	options: StorageOptions<TState> = {} as never
 ): StorageStoreApi<TState> => {
+	const identityFn = (state: TState): TState => state;
+
 	const {
 		defaultValue = null as never,
 		equalityFn = shallowCompare,
 		key,
 		logger = console.error,
 		parser = JSON.parse,
-		partialize = (state) => state,
+		partialize = identityFn,
 		serializer = JSON.stringify,
 		shouldNotifySync: globalShouldNotifySync = false,
 		storageArea = "localStorage",
